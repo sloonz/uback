@@ -57,11 +57,11 @@ var cmdContainerExtract = &cobra.Command{
 			defer in.Close()
 		}
 
-		var out io.Writer
+		var out *os.File
 		if len(args) <= 1 {
 			out = os.Stdout
 		} else {
-			out, err := os.OpenFile(args[1], os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0o644)
+			out, err = os.OpenFile(args[1], os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0o644)
 			if err != nil {
 				logrus.Fatal(err)
 			}
@@ -112,11 +112,11 @@ var cmdContainerCreate = &cobra.Command{
 			defer in.Close()
 		}
 
-		var out io.Writer
+		var out *os.File
 		if len(args) <= 2 {
 			out = os.Stdout
 		} else {
-			out, err := os.OpenFile(args[2], os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0o644)
+			out, err = os.OpenFile(args[2], os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0o644)
 			if err != nil {
 				logrus.Fatal(err)
 			}
