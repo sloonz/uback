@@ -25,4 +25,15 @@ jobs:
         with:
           go-version-file: go.mod
       - run: sudo make setup-btrfs-root
+      # The host profile also confines MariaDB inside rootless Podman containers.
+      # It blocks the Docker entrypoint from signaling its temporary MariaDB server.
+      - name: Unload host MariaDB AppArmor profile
+        run: |
+          for profile in /etc/apparmor.d/mariadbd /etc/apparmor.d/usr.sbin.mariadbd; do
+            if [ -f "$profile" ]; then
+              sudo apparmor_parser -R "$profile"
+              exit 0
+            fi
+          done
+          echo "::warning::MariaDB AppArmor profile file not found; skipping unload"
       - run: MARIADB_TESTS_FORCE_LOCAL=1 make tests
